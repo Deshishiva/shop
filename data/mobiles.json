@@ -1,0 +1,42 @@
+[
+  {
+    "name": "OnePlus 12R",
+    "brand": "OnePlus",
+    "price": 39999,
+    "camera": "50MP Sony IMX890, OIS",
+    "battery": "5500mAh",
+    "rating": 4.8
+  },
+  {
+    "name": "Pixel 8a",
+    "brand": "Google",
+    "price": 34999,
+    "camera": "64MP, OIS",
+    "battery": "4492mAh",
+    "rating": 4.7
+  },
+  {
+    "name": "Redmi Note 13 Pro",
+    "brand": "Xiaomi",
+    "price": 23999,
+    "camera": "200MP",
+    "battery": "5100mAh",
+    "rating": 4.5
+  },
+  {
+    "name": "Samsung Galaxy M15",
+    "brand": "Samsung",
+    "price": 15999,
+    "camera": "50MP",
+    "battery": "6000mAh",
+    "rating": 4.3
+  },
+  {
+    "name": "Realme Narzo 70",
+    "brand": "Realme",
+    "price": 14999,
+    "camera": "64MP",
+    "battery": "5000mAh",
+    "rating": 4.4
+  }
+]
