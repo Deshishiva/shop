@@ -7,7 +7,7 @@ const mobiles = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mobiles
 function simpleLocalLogic(query) {
   const q = query.toLowerCase();
 
-  // Budget queries: "best ... under 30000" or "under ₹30000"
+  
   const underMatch = q.match(/under\s*₹?(\d+)/);
   if (underMatch) {
     const limit = parseInt(underMatch[1], 10);
@@ -16,12 +16,12 @@ function simpleLocalLogic(query) {
     return { reply: `Here are top phones under ₹${limit}: ` + res.slice(0,3).map(p=>`${p.name} (₹${p.price})`).join(', ') };
   }
 
-  // Compare queries: "compare pixel 8a vs oneplus 12r"
+  
   if (q.includes('compare')) {
-    // naive find by name substrings
+   
     const names = mobiles.filter(m => q.includes(m.name.toLowerCase().split(' ')[0]));
     if (names.length >= 2) return { type: 'compare', compare: names.slice(0,2) };
-    // try to extract using vs
+ 
     const vsMatch = q.match(/compare\s+(.+?)\s+vs\s+(.+)/);
     if (vsMatch) {
       const a = vsMatch[1].trim(), b = vsMatch[2].trim();
@@ -45,9 +45,7 @@ function simpleLocalLogic(query) {
   return { reply: "I can help with phone recommendations and comparisons. Try: 'Best camera phone under ₹30000' or 'Compare Pixel 8a vs OnePlus 12R'." };
 }
 
-// Optionally call external AI model if API key is set (OPENAI_API_KEY)
-// This will call OpenAI's chat completions (v1/chat/completions) as an example.
-// If you prefer Google Gemini, replace the fetch URL and headers accordingly.
+
 async function callOpenAI(query) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
@@ -77,15 +75,14 @@ async function callOpenAI(query) {
 }
 
 async function getResponse(query) {
-  // run local logic first (fast + deterministic)
+ 
   const local = simpleLocalLogic(query);
-  // If there is an API key, also call the external model to enrich the answer (non-blocking)
+
   if (process.env.OPENAI_API_KEY) {
     try {
       const aiReply = await callOpenAI(query);
       if (aiReply) {
-        // Merge / prefer AI reply but ensure we don't hallucinate specs beyond catalog.
-        // For safety, we will prepend a note and return AI's response.
+       
         return { reply: aiReply };
       }
     } catch (e) {
