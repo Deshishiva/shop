@@ -3,29 +3,24 @@ const path = require('path');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const fs = require('fs');
-const aiLogic = require('./aiLogic');   // your AI response logic
-const safety = require('./safety');     // your safety filter
+const aiLogic = require('./aiLogic');   
+const safety = require('./safety');     
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Enable CORS so frontend (Vite on 5173) can communicate
+
 app.use(cors());
 
-// Body parser for JSON requests
+
 app.use(bodyParser.json());
 
-// Serve frontend static files
+
 app.use('/images', express.static(path.join(__dirname, '..', 'frontend', 'images')));
 
-// Load mobiles.json for search
+
 const mobiles = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mobiles.json')));
 
-/**
- * Chat API
- * POST /api/chat
- * Body: { query: "user question" }
- */
 app.post('/api/chat', async (req, res) => {
   try {
     const { query } = req.body;
@@ -44,16 +39,12 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-/**
- * Search API
- * GET /api/search?query=...
- */
+
 app.get('/api/search', async (req, res) => {
   try {
     const query = req.query.query;
     if (!query) return res.status(400).json([]);
 
-    // Filter mobiles based on query (match name or brand)
     const results = mobiles.filter(
       m => m.name.toLowerCase().includes(query.toLowerCase()) || 
            m.brand.toLowerCase().includes(query.toLowerCase())
@@ -66,7 +57,7 @@ app.get('/api/search', async (req, res) => {
   }
 });
 
-// SPA fallback - serve index.html for all other routes
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html'));
 });
