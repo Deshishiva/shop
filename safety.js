@@ -4,7 +4,7 @@ function check(query) {
   for (const b of blocked) {
     if (q.includes(b)) return { ok: false, reply: '⚠️ Sorry, I can’t help with that.' };
   }
-  // reject long binary or code injection attempts
+  
   if (q.length > 1000) return { ok:false, reply: '⚠️ Query too long or malformed.' };
   return { ok:true };
 }
