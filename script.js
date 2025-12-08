@@ -1,4 +1,4 @@
-// ==== Elements ====
+
 const userInput = document.getElementById('user-input');
 const sendBtn = document.getElementById('send-btn');
 const messages = document.getElementById('messages');
@@ -7,10 +7,9 @@ const searchInput = document.getElementById('searchInput');
 const searchButton = document.getElementById('searchButton');
 const results = document.getElementById('results');
 
-// Backend base URL
+
 const BACKEND_URL = 'http://localhost:3000';
 
-// ==== Helper to append chat messages ====
 function appendMessage(sender, text) {
   const msgDiv = document.createElement('div');
   msgDiv.className = `message ${sender}`;
@@ -19,7 +18,7 @@ function appendMessage(sender, text) {
   messages.scrollTop = messages.scrollHeight;
 }
 
-// ==== Chat functionality ====
+
 sendBtn.addEventListener('click', async () => {
   const query = userInput.value.trim();
   if (!query) return;
@@ -41,12 +40,12 @@ sendBtn.addEventListener('click', async () => {
   }
 });
 
-// Allow pressing Enter to send
+
 userInput.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') sendBtn.click();
 });
 
-// ==== Search functionality ====
+
 async function doSearch() {
   const query = searchInput.value.trim();
   if (!query) {
@@ -84,7 +83,7 @@ async function doSearch() {
 
 searchButton.addEventListener('click', doSearch);
 
-// Press Enter in search input
+
 searchInput.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') doSearch();
 });
